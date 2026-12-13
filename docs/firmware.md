@@ -29,7 +29,7 @@ The ready-made firmware can be downloaded from [here](https://drive.google.com/d
 The following instructions describe how to build a Mothbox image from scratch. Why would you want to do this? Well, there are several reasons:
 
 - **To learn how it all works.** Understanding how the Mothbox software all fits together can help you troubleshoot when things go wrong.
-- **To make it easier to keep Mothbox updated.** The standard method to get new features and updates for Mothbox is to download a full new image onto the microSD card. This wipes all your settings and customisations, so you have to reconfigure the new image. The section [Keep it updated](#keep-it-updated) describes how to keep the image up to date without needing to overwrite the microSD card and lose your settings.
+- **To make it easier to keep Mothbox updated.** The standard method to get new features and updates for Mothbox is to download a full new image onto the microSD card. This wipes all your settings and customisations, so you have to reconfigure the new image. The section [Keep it updated](#keep-it-updated) describes how to keep the software up to date without needing to overwrite the microSD card and lose your settings.
 - **So that you can use the latest Raspberry Pi OS.** The current Mothbox firmware (6.1.4) is based on Raspberry Pi OS "Bookworm", which is now classified as "legacy" software. The latest version of Raspberry Pi OS "Trixie" includes security fixes and enhancements that you might want, especially if you are running your Mothbox connected to the Internet.
 
 ### Flash Raspberry Pi OS onto a microSD card
@@ -60,7 +60,9 @@ You need to start with a freshly installed copy of Raspberry Pi OS on a microSD 
 
   ![Choose your locale settings](./img/imager-step-04b-localisation.png)
 
-- For _Customisation: User_, enter **pi** for the username, and either the default Mothbox password, **luna** or your own password. **IMPORTANT**: do not enter a different username here - the Mothbox scripts currently rely on running as the **pi** user. If you choose a different password, make sure that you remember it or you will lose access to your Mothbox
+- For _Customisation: User_, enter **pi** for the username, and either the default Mothbox password, **luna** or your own password. 
+  > [!IMPORTANT]
+  > **Do not enter a different username here** - the Mothbox scripts currently rely on running as the **pi** user. If you choose a different password, make sure that you remember it or you will lose access to your Mothbox
 
   ![Enter a username and password](./img/imager-step-04c-user.png) 
 
@@ -72,7 +74,7 @@ You need to start with a freshly installed copy of Raspberry Pi OS on a microSD 
 
   ![Enable SSH](./img/imager-step-04e-ssh.png)
 
-- For _Customisation: Raspberry Pi Connect_, leave this **disabled** and click **NEXT**. We'll install VNC separately later on
+- For _Customisation: Raspberry Pi Connect_, leave this **disabled** and click **NEXT**. We'll install VNC separately later
 
   ![Leave Raspberry Pi Connect disabled](./img/imager-step-04f-connect.png)
 
@@ -80,7 +82,7 @@ You need to start with a freshly installed copy of Raspberry Pi OS on a microSD 
 
   ![Summary](./img/imager-step-04h-summary-full.png)
 
-- Pay attention to the warning page, and if you are happy with everything wait a few seconds then go ahead and click **I UNDERSTAND, ERASE AND WRITE**
+- Pay attention to the warning dialog, and if you are happy with everything wait a few seconds then go ahead and click **I UNDERSTAND, ERASE AND WRITE**
 
   ![Warning](./img/imager-step-05-warning.png)
 
@@ -124,7 +126,12 @@ Open a terminal prompt:
 
 If you're connecting from another computer and SSH asks if you're sure you'd like to connect, reply "yes".
 
-**TIP**: The remaining steps require entering commands into the terminal window. Rather than typing the commands out by hand, you can copy and paste them from this document. When pasting text into the terminal window, you may need to use a different keyboard shortcut (for example, in Linux you need to use CTRL-SHIFT-C) or use the right-click menu with the mouse. Try copying and pasting the next command into the terminal window to check that the Mothbox can see the Internet:
+> [!TIP]
+>
+> The remaining steps require entering commands into the terminal window. Rather than typing the commands out by hand, you can copy and paste them from this document. When pasting text into the terminal window, the normal keyboard shortcut (CTRL-C) won't work. You may need to use a different keyboard shortcut (for example, in Linux you need to use CTRL-SHIFT-C) or use the right-click menu with the mouse.
+>
+
+Copy and paste the following command into the terminal window to check that the Mothbox can see the Internet:
 
 ```shell
 ping -c3 example.com
@@ -222,7 +229,8 @@ After making the above changes, you will need to reboot the Mothbox before they 
 sudo reboot
 ```
 
-**WARNING:** if you are connecting from another computer, this will drop your connection! You will have to wait until the Raspberry Pi starts up again and then reconnect using SSH.
+> [!WARNING]
+> If you are connecting from another computer, rebooting will drop your connection! You will have to wait until the Raspberry Pi starts up again and then reconnect using SSH.
 
 ### Install the Mothbox scripts and startup files
 
@@ -326,7 +334,9 @@ If there are problems, the script should tell you what to do.
 
 The Mothbox has to run scripts at certain times, and this is done using a system service call _cron_, which stores its settings in a special file call a _crontab_. The syntax that _crontab_ uses is strange and fussy, so be particularly careful when copying and pasting the following commands!
 
-**IMPORTANT:** Don't attempt to change any schedule settings here. The scripts are designed to be run frequently and will check if there's anything they need to do from the settings you configure in _mothbox_settings.csv_
+>  [!IMPORTANT]
+>
+> **Don't attempt to change any schedule settings using _cron_**. The scripts are designed to be run regularly and will check if there's anything they need to do on each run from the settings you configure in _mothbox_settings.csv_
 
 - Set the main scheduler to run every time the Mothbox starts:
 
@@ -394,7 +404,7 @@ The Mothbox is now ready to run using the default settings. Before you run it, t
 
 - Remove the microSD card from the Mothbox, put it into your computer and edit the settings using the instructions [here](https://mothbox.org/docs/usage/initialsetup/#configure-mothbox)
 
-- You can also take an image of the microSD card at this stage and copy it to other cards if you want to set up multiple Mothboxes. If you're doing that, you might also want to take a look at `/home/pi/Desktop/Mothbox/scripts/prepare_image.sh` to see what it does
+- You can also take a copy of the microSD card at this stage and image it to other cards if you want to set up multiple Mothboxes. If you're doing that, you might also want to take a look at `/home/pi/Desktop/Mothbox/scripts/prepare_image.sh` to see what it does
 
 - Put the microSD card back into the Mothbox and turn it on
 
