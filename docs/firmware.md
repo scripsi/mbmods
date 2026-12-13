@@ -60,9 +60,10 @@ You need to start with a freshly installed copy of Raspberry Pi OS on a microSD 
 
   ![Choose your locale settings](./img/imager-step-04b-localisation.png)
 
-- For _Customisation: User_, enter **pi** for the username, and either the default Mothbox password, **luna** or your own password. 
-  > [!IMPORTANT]
-  > **Do not enter a different username here** - the Mothbox scripts currently rely on running as the **pi** user. If you choose a different password, make sure that you remember it or you will lose access to your Mothbox
+- For _Customisation: User_, enter **pi** for the username, and either the default Mothbox password, **luna** or your own password.
+  
+> [!IMPORTANT]
+> **Do not enter a different username here** - the Mothbox scripts currently rely on running as the **pi** user. If you choose a different password, make sure that you remember it or you will lose access to your Mothbox
 
   ![Enter a username and password](./img/imager-step-04c-user.png) 
 
