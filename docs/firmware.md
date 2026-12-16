@@ -11,6 +11,7 @@
     - [Enable VNC](#enable-vnc)
     - [Enable rclone](#enable-rclone)
     - [Enable passwordless sudo](#enable-passwordless-sudo)
+    - [Fix USB automounting](#fix-usb-automounting)
     - [Set up WiFi hotspot](#set-up-wifi-hotspot)
     - [Reboot](#reboot)
   - [Install the Mothbox scripts and startup files](#install-the-mothbox-scripts-and-startup-files)
@@ -184,6 +185,14 @@ Newer versions of Raspberry Pi OS ask you to reenter your password frequently wh
 
 ```shell
 echo 'pi ALL=(ALL:ALL) NOPASSWD: ALL' | sudo tee /etc/sudoers.d/010_pi-nopasswd
+```
+
+#### Fix USB automounting
+
+Newer versions of Raspberry Pi OS automatically mount USB memory sticks at `/media/pi/<volume>`, while Mothbox expects them to appear at `/media/<volume>` , stopping the backup of photos and logs. Here is the fix:  
+
+```shell
+echo 'ACTION=="add", SUBSYSTEMS=="usb", SUBSYSTEM=="block", ENV{ID_FS_USAGE}=="filesystem", RUN{program}+="/usr/bin/systemd-mount --no-block --collect $devnode /media/%k"' | sudo tee /etc/udev/rules.d/99-usb-mount.rules
 ```
 
 #### Set up WiFi hotspot
@@ -492,5 +501,6 @@ When new versions of Mothbox are released, you don't have to go through the whol
 
 ## Changelog
 
+- 20261216 - Add USB automounting fix
 - 20261216 - Minor edits. Add _accesspopup_ line to cron. 
 - 20261213 - First version
