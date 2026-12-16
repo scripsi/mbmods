@@ -30,7 +30,7 @@ The following instructions describe how to build a Mothbox image from scratch. W
 
 - **To learn how it all works.** Understanding how the Mothbox software all fits together can help you troubleshoot when things go wrong.
 - **To make it easier to keep Mothbox updated.** The standard method to get new features and updates for Mothbox is to download a full new image onto the microSD card. This wipes all your settings and customisations, so you have to reconfigure the new image. The section [Keep it updated](#keep-it-updated) describes how to keep the software up to date without needing to overwrite the microSD card and lose your settings.
-- **So that you can use the latest Raspberry Pi OS.** The current Mothbox firmware (6.1.4) is based on Raspberry Pi OS "Bookworm", which is now classified as "legacy" software. The latest version of Raspberry Pi OS "Trixie" includes security fixes and enhancements that you might want, especially if you are running your Mothbox connected to the Internet.
+- **So that you can use the latest Raspberry Pi OS.** The current Mothbox firmware (6.1.5) is based on Raspberry Pi OS "Bookworm", which is now classified as "legacy" software. The latest version of Raspberry Pi OS "Trixie" includes security fixes and enhancements that you might want, especially if you are running your Mothbox connected to the Internet.
 
 ### Flash Raspberry Pi OS onto a microSD card
 
