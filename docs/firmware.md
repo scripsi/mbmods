@@ -154,8 +154,6 @@ All of the remaining steps require Internet access, so if you get 100% packet lo
 
 ### Set up the OS
 
-These are a few tweaks to make managing the Mothbox more comfortable. All of them are optional.
-
 #### Install the latest updates
 
 Raspberry Pi Imager should have installed a version of Raspberry Pi OS that includes all of the latest updates, but it doesn't hurt to check:
@@ -202,6 +200,12 @@ The Mothbox can automatically create a WiFi hotspot that you can connect to if t
 
   ```shell
   cd /home/pi/AccessPopup
+  ```
+
+- The AccessPopup installer has recently changed the location where AccessPopup should be installed, which confuses some of the Mothbox scripts. Patch the installer so that it uses the original location:
+
+  ```shell
+  sed -i 's|script_path="/usr/local/bin/"|script_path="/usr/bin/"|' installconfig.sh
   ```
 
 - Run the installer:
@@ -363,6 +367,12 @@ The Mothbox has to run scripts at certain times, and this is done using a system
   (sudo crontab -l 2>/dev/null; echo "*/1 * * * * /home/pi/Desktop/Mothbox/TakePhoto.py >> /home/pi/Desktop/Mothbox/logs/TakePhoto_log.txt 2>&1") | sudo crontab -
   ```
 
+- Set the WiFi hotspot to check its status every minute:
+
+  ```shell
+  (sudo crontab -l 2>/dev/null; echo "*/1 * * * * sudo /usr/bin/accesspopup >/dev/null 2>&1") | sudo crontab -
+  ```
+  
 - Set the diagnostics script to run every two minutes:
 
   ```shell
@@ -375,17 +385,18 @@ Once all those lines have been entered, you can check if they are correct by run
 sudo crontab -l
 ```
 
-The output should look exactly like this:
+The output should look _exactly_ like this:
 
 ```text
 @reboot /usr/bin/python3 -u /home/pi/Desktop/Mothbox/Scheduler.py >> /home/pi/Desktop/Mothbox/logs/Scheduler_log.txt 2>&1
 */1 * * * * cd /home/pi/Desktop/Mothbox && python3 Backup_Files.py >> /home/pi/Desktop/Mothbox/logs/Backup_log.txt 2>&1
 */1 * * * * cd /home/pi/Desktop/Mothbox && python3 Attract_On.py >> /home/pi/Desktop/Mothbox/logs/Attract_On_log.txt 2>&1
 */1 * * * * /home/pi/Desktop/Mothbox/TakePhoto.py >> /home/pi/Desktop/Mothbox/logs/TakePhoto_log.txt 2>&1
+*/1 * * * * sudo /usr/bin/accesspopup >/dev/null 2>&1
 */2 * * * * cd /home/pi/Desktop/Mothbox/ && python3 Diagnostics.py
 ```
 
-If you spot any problems, you can edit the settings (carefully) using the following command:
+If you spot any problems, don't repeat any of the above steps! You can edit the settings (carefully) using the following command:
 
 ```shell
 sudo crontab -e
@@ -405,7 +416,9 @@ The Mothbox is now ready to run using the default settings. Before you run it, t
 
 - Remove the microSD card from the Mothbox, put it into your computer and edit the settings using the instructions [here](https://mothbox.org/docs/usage/initialsetup/#configure-mothbox)
 
-- You can also take a copy of the microSD card at this stage and image it to other cards if you want to set up multiple Mothboxes. If you're doing that, you might also want to take a look at `/home/pi/Desktop/Mothbox/scripts/prepare_image.sh` to see what it does
+> [!TIP]
+>
+> You can also take an image of the microSD card at this stage and copy it to other cards if you want to set up multiple Mothboxes. If you're doing that, you might also want to take a look at `/home/pi/Desktop/Mothbox/scripts/prepare_image.sh` to see what it does
 
 - Put the microSD card back into the Mothbox and turn it on
 
@@ -479,4 +492,5 @@ When new versions of Mothbox are released, you don't have to go through the whol
 
 ## Changelog
 
+- 20261216 - Minor edits. Add _accesspopup_ line to cron. 
 - 20261213 - First version
