@@ -60,112 +60,142 @@ You need to start with a freshly installed copy of Raspberry Pi OS on a microSD 
 
 - For _Device_ choose **Raspberry Pi 5**, then click **NEXT**
   
-<details>
-<summary>_Device_ screenshot</summary>
-![Select the device](./img/imager-step-01-device.png)
-</details>
+  <details>
+  <summary>screenshot</summary>
+  
+  ![Select the device](./img/imager-step-01-device.png)
+
+  </details>
 
 - For _OS_:
 
   **EITHER:**
 
   - choose **Raspberry Pi OS (64-bit)** [STANDARD only]
-<details>
-<summary>_OS_ STANDARD screenshot</summary>
-![Select standard operating system](./img/imager-step-02-os-std.png)
-</details>
+    
+    <details>
+    <summary>screenshot</summary>
+  
+    ![Select standard operating system](./img/imager-step-02-os-std.png)
+
+    </details>
 
   **OR:**
 
   - choose **Raspberry Pi OS (other)** followed by **Raspberry Pi OS Lite (64-bit)** [LITE only]
 
-<details>
-<summary>_OS_ LITE screenshots</summary>
-![Select operating system](./img/imager-step-02-os-lite-a.png)
-![Select operating system](./img/imager-step-02-os-lite-b.png)
-</details>
+    <details>
+    <summary>screenshots</summary>
+  
+    ![Select operating system](./img/imager-step-02-os-lite-a.png)
+
+    ![Select operating system](./img/imager-step-02-os-lite-b.png)
+
+    </details>
 
   Then click **NEXT**
 
 - For _Storage_ select the microSD card you inserted earlier, then click **NEXT**
 
-<details>
-<summary>_Storage_ screenshot</summary>
-![Select storage](./img/imager-step-03.png)
-</details>
+  <details>
+  <summary>screenshot</summary>
+
+  ![Select storage](./img/imager-step-03.png)
+
+  </details>
 
 - For _Customisation: Hostname_, enter **mothbox** then click **NEXT**
 
-<details>
-<summary>_Customisation: Hostname_ screenshot</summary>
-![enter a hostname](./img/imager-step-04a-hostname.png) 
-</details>
+  <details>
+  <summary>screenshot</summary>
+  
+  ![enter a hostname](./img/imager-step-04a-hostname.png) 
+
+  </details>
 
 - For _Customisation: Localisation_, choose your locale, time zone and keyboard layout, then click **NEXT**
 
-<details>
-<summary>_Customisation: Locale_ screenshot</summary>
-![Choose your locale settings](./img/imager-step-04b-localisation.png)
-</details>
+  <details>
+  <summary>screenshot</summary>
+  
+  ![Choose your locale settings](./img/imager-step-04b-localisation.png)
+
+  </details>
 
 - For _Customisation: User_, enter **pi** for the username, and either the default Mothbox password, **luna** or your own password.
   
+  <details>
+  <summary>screenshot</summary>
+    
+  ![Enter a username and password](./img/imager-step-04c-user.png) 
+
+  </details>
+
 > [!IMPORTANT]
 > **Do not enter a different username here** - the Mothbox scripts currently rely on running as the **pi** user. If you choose a different password, make sure that you remember it or you will lose access to your Mothbox
 
-<details>
-<summary>_Customisation: User_ screenshot</summary>
-![Enter a username and password](./img/imager-step-04c-user.png) 
-</details>
-
 - For _Customisation: WiFi_ enter your own WiFi network name (SSID) and password (key) then click **NEXT**. You can also leave these fields blank and configure networking on the Mothbox later on using its own hotspot access
 
-<details>
-<summary>_Customisation: WiFi_ screenshot</summary>
-![Enter WiFi details](./img/imager-step-04d-wifi.png)
-</details>
+  <details>
+  <summary>screenshot</summary>
+  
+  ![Enter WiFi details](./img/imager-step-04d-wifi.png)
+  
+  </details>
 
 - For _Customisation: Remote access_, **enable ssh**, and **use password authentication** and click **NEXT**
 
-<details>
-<summary>_Customisation: Remote access_ screenshot</summary>
-![Enable SSH](./img/imager-step-04e-ssh.png)
-</details>
+  <details>
+  <summary>screenshot</summary>
+
+  ![Enable SSH](./img/imager-step-04e-ssh.png)
+
+  </details>
 
 - For _Customisation: Raspberry Pi Connect_, leave this **disabled** and click **NEXT**. We'll install VNC separately later
 
-<details>
-<summary>_Customisation: Raspberry Pi Connect_ screenshot</summary>
-![Leave Raspberry Pi Connect disabled](./img/imager-step-04f-connect.png)
-</details>
+  <details>
+  <summary>screenshot</summary>
+
+  ![Leave Raspberry Pi Connect disabled](./img/imager-step-04f-connect.png)
+
+  </details>
 
 - Check the summary page and then click **WRITE**
 
-<details>
-<summary>_Summary_ screenshot</summary>
-![Summary](./img/imager-step-04h-summary-full.png)
-</details>
+  <details>
+  <summary>screenshot</summary>
+
+  ![Summary](./img/imager-step-04h-summary-full.png)
+
+  </details>
 
 - Pay attention to the warning dialog, and if you are happy with everything wait a few seconds then go ahead and click **I UNDERSTAND, ERASE AND WRITE**
 
-<details>
-<summary>_Warning_ screenshot</summary>
-![Warning](./img/imager-step-05-warning.png)
-</details>
+  <details>
+  <summary>screenshot</summary>
+
+  ![Warning](./img/imager-step-05-warning.png)
+
+  </details>
 
 - Wait for the image to be written to the microSD card and verified ...
 
-<details>
-<summary>_Writing the image_ screenshot</summary>
-![Writing the image](./img/imager-step-06-writing.png)
-</details>
+  <details>
+  <summary>screenshot</summary>
+
+  ![Writing the image](./img/imager-step-06-writing.png)
+
+  </details>
 
 - ... then click **FINISH**. Once Raspberry Pi Imager has closed, eject the microSD card from your computer 
 
-<details>
-<summary>_Finished_ screenshot</summary>
-![Finished](./img/imager-step-07-finish.png)
-</details>
+  <details>
+  <summary>screenshot</summary>
+
+  ![Finished](./img/imager-step-07-finish.png)
+
+  </details>
 
 ### Open a terminal on the Mothbox
 
