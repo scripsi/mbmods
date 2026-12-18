@@ -231,7 +231,7 @@ If you're connecting from another computer and SSH asks if you're sure you'd lik
 
 > [!TIP]
 >
-> The remaining steps require entering commands into the terminal window. Rather than typing the commands out by hand, you can copy and paste them from this document. When pasting text into the terminal window, the normal keyboard shortcut (CTRL-C) won't work. You may need to use a different keyboard shortcut (for example, in Linux you need to use CTRL-SHIFT-C) or use the right-click menu with the mouse.
+> The remaining steps require entering commands into the terminal window. Rather than typing the commands out by hand, you can copy and paste them from this document. When pasting text into the terminal window, the normal keyboard shortcut (CTRL-V) won't work. You may need to use a different keyboard shortcut (for example, in Linux you need to use CTRL-SHIFT-V) or use the right-click menu with the mouse.
 >
 
 Copy and paste the following command into the terminal window to check that the Mothbox can see the Internet:
